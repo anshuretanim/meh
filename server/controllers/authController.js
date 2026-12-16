@@ -12,6 +12,13 @@ export async function signup(req,res) {
             error: "An account with this email already exists."
         })
     }
+
+    if(!password){ //checking if user exists on the basis of Email
+        return res.status(409).json({
+            error: "Password is required to create an account!"
+        })
+    }
+    
     const passwordHash = await bcrypt.hash(password, 10);
     const user = await User.create({
         name, email, passwordHash
